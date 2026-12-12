@@ -1,6 +1,10 @@
 # QuickFlip
 
-Use **⌘Tab** to switch between individual windows on macOS. Tap once to return to the previous window, even when both windows belong to the same app. Hold ⌘ to see a compact list.
+**A very fast ⌘Tab window switcher for macOS.**
+
+Tap **⌘Tab** to jump to the previous window. Tap again to jump back. QuickFlip starts switching the moment you release ⌘, even if both windows belong to the same app.
+
+Hold **⌘** to browse the list. Click any row or release ⌘ to switch.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/quickflip.png">
@@ -8,6 +12,14 @@ Use **⌘Tab** to switch between individual windows on macOS. Tap once to return
 </picture>
 
 Profile badges appear before the title, so you can tell two inboxes apart at a glance. The screenshot uses fictional profiles.
+
+## What makes it fast
+
+- **The list is ready before you press Tab.** QuickFlip tracks recent windows in the background.
+- **Quick taps skip the list.** Only the list waits 55 ms to appear. A quick switch goes straight to the window.
+- **Rapid taps stay in order.** QuickFlip remembers which window you just picked, even if macOS is still reporting the old one.
+
+The test suite checks 10,000 alternating selections and a burst of 1,000 queued shortcuts. To see how long a switch took on your Mac, open the QuickFlip menu. It shows the time from handling the shortcut release to observing focus.
 
 ## Controls
 
@@ -41,9 +53,7 @@ To start at login, run `./Scripts/login.sh enable`. To undo it, run `./Scripts/l
 
 Quit QuickFlip before replacing an existing copy. The build uses an ad hoc signature by default. If macOS stops recognizing a rebuilt copy, remove the old entry in Privacy & Security and add the new app. To use your own signing identity, set `SIGN_IDENTITY` before building.
 
-## How it works
-
-QuickFlip keeps a list of recent windows in memory and freezes the order while you cycle. A quick tap switches on key release. Only drawing the list waits 55 ms, so it rarely flashes during a quick switch. A second Tab shows the list immediately.
+## Profile badges
 
 - **Chrome** badges use the profile name or account domain when Chrome includes it in the window title.
 - **Claude Desktop** shows **Personal** for the default instance. For separate instances, QuickFlip reads the profile folder from the `--user-data-dir` launch argument. A path ending in `Cedar/Desktop` produces a **Cedar** badge.
